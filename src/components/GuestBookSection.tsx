@@ -34,16 +34,45 @@ export default function GuestBookSection() {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   const carouselRef = useRef<HTMLDivElement>(null);
+  const isCarouselPausedRef = useRef(false);
 
   const scrollCarousel = (direction: "prev" | "next") => {
     const container = carouselRef.current;
     if (!container) return;
-    const step = container.clientWidth * 0.85;
+    const firstCard = container.firstElementChild as HTMLElement | null;
+    const step = firstCard ? firstCard.offsetWidth + 20 : container.clientWidth * 0.85;
+    if (
+      direction === "next" &&
+      container.scrollLeft + container.clientWidth >= container.scrollWidth - 8
+    ) {
+      container.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
     container.scrollBy({
       left: direction === "next" ? step : -step,
       behavior: "smooth",
     });
   };
+
+  useEffect(() => {
+    if (duas.length <= 1) return;
+    const interval = setInterval(() => {
+      if (isCarouselPausedRef.current) return;
+      const container = carouselRef.current;
+      if (!container) return;
+      if (container.scrollWidth <= container.clientWidth + 4) return;
+
+      if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 8) {
+        container.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        const firstCard = container.firstElementChild as HTMLElement | null;
+        const step = firstCard ? firstCard.offsetWidth + 20 : container.clientWidth * 0.85;
+        container.scrollBy({ left: step, behavior: "smooth" });
+      }
+    }, 3500);
+
+    return () => clearInterval(interval);
+  }, [duas.length]);
 
   // Fetch duas from database on mount (page 1)
   useEffect(() => {
@@ -294,7 +323,21 @@ export default function GuestBookSection() {
 
       {/* Carousel of Duas */}
       {duas.length > 0 && (
-        <div className="relative">
+        <div
+          className="relative"
+          onMouseEnter={() => {
+            isCarouselPausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isCarouselPausedRef.current = false;
+          }}
+          onTouchStart={() => {
+            isCarouselPausedRef.current = true;
+          }}
+          onTouchEnd={() => {
+            isCarouselPausedRef.current = false;
+          }}
+        >
           <div className="flex items-center justify-end gap-2 mb-4">
             <button
               type="button"
