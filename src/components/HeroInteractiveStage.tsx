@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useAudio } from "@/context/AudioContext";
 import { LuArrowDown } from "react-icons/lu";
@@ -37,6 +37,29 @@ export default function HeroInteractiveStage() {
   const [stage, setStage] = useState<"idle" | "revealing" | "revealed">("idle");
   const uruliRef = useRef<HTMLDivElement>(null);
   const { startAudio } = useAudio();
+
+  // Lock page scrolling until the invitation is opened
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+
+    if (stage !== "revealed") {
+      window.scrollTo(0, 0);
+      html.style.overflow = "hidden";
+      body.style.overflow = "hidden";
+      body.style.touchAction = "none";
+    } else {
+      html.style.overflow = "";
+      body.style.overflow = "";
+      body.style.touchAction = "";
+    }
+
+    return () => {
+      html.style.overflow = "";
+      body.style.overflow = "";
+      body.style.touchAction = "";
+    };
+  }, [stage]);
 
   const awakenInvitation = useCallback(() => {
     if (stage !== "idle") return;
