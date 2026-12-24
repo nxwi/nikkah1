@@ -8,16 +8,16 @@ export default function FooterSection() {
           <LuHeart className="w-4 h-4 text-sage" />
         </div>
         <div className="font-[var(--font-serif-display)] text-sm md:text-base font-semibold tracking-[0.2em] uppercase text-sage">
-          A Tale of Two Unions
+          Ashiqa N &amp; Nihal Ahammed AT
         </div>
         <p className="text-xs text-on-surface-variant max-w-xl mx-auto font-light">
-          Celebrating the wedding of Hanna &amp; Faseeh Abdullah and Manna &amp; Abdul Hadi.
+          Celebrating the wedding of Ashiqa N &amp; Nihal Ahammed AT.
           <br />
-          Parappan Square Convention Center, Venniyur — 20 October 2026.
+          K-HILLS, Ramanatukara - Farook College Rd, Kozhikode — Monday, 25 January 2027.
         </p>
         <div className="w-16 h-px bg-sage-muted/40 mx-auto my-4" />
         <p className="text-[10px] tracking-widest text-on-surface-variant uppercase">
-          With love, Dears &amp; Nears &middot; © 2026
+          With love, Dears &amp; Nears &middot; © 2027
         </p>
       </div>
     </footer>

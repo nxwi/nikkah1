@@ -23,7 +23,7 @@ export default function TopAppBar() {
         >
           <span className="w-2 h-2 rotate-45 border border-sage bg-sage/20" />
           <span className="font-[var(--font-serif-display)] font-semibold tracking-[0.15em] text-xs md:text-sm text-forest-deep uppercase">
-            A Tale of Two Unions
+            Ashiqa &amp; Nihal
           </span>
         </a>
 

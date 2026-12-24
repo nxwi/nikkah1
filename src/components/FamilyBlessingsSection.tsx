@@ -16,8 +16,8 @@ export default function FamilyBlessingsSection() {
         </p>
       </div>
 
-      {/* Parents Cards — 3 Columns */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+      {/* Parents Cards — 2 Columns */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-8">
         {familyData.map((fam: FamilyData) => {
           const isSage = fam.accent === "sage";
           return (
@@ -118,54 +118,56 @@ export default function FamilyBlessingsSection() {
         })}
       </div>
 
-      {/* Siblings & Wishers Section — 3 Columns */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {familyData.map((fam: FamilyData) => {
-          const isSage = fam.accent === "sage";
-          return (
-            <div
-              key={`siblings-${fam.id}`}
-              className="rounded-2xl bg-white/90 border border-sage-muted/30 p-6 heritage-shadow flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <LuUsers
-                    className={`w-4 h-4 ${
-                      isSage ? "text-sage" : "text-antique-brass"
-                    }`}
-                  />
-                  <span
-                    className={`text-[10px] tracking-[0.18em] uppercase font-bold ${
-                      isSage ? "text-sage" : "text-antique-brass"
-                    }`}
-                  >
-                    {fam.siblingsTitle}
-                  </span>
-                </div>
-
-                {fam.siblings.length > 0 ? (
-                  <div className="space-y-2.5 py-1">
-                    {fam.siblings.map((member, idx) => (
-                      <div key={idx} className="flex items-baseline justify-between gap-2">
-                        <span className="text-xs text-forest-deep font-semibold">
-                          {member.name}
-                        </span>
-                        <span className="text-[10px] text-on-surface-variant/70 font-medium">
-                          ({member.relation})
-                        </span>
-                      </div>
-                    ))}
+      {/* Siblings & Wishers Section */}
+      {familyData.some((fam) => fam.siblings.length > 0) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {familyData.map((fam: FamilyData) => {
+            const isSage = fam.accent === "sage";
+            return (
+              <div
+                key={`siblings-${fam.id}`}
+                className="rounded-2xl bg-white/90 border border-sage-muted/30 p-6 heritage-shadow flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <LuUsers
+                      className={`w-4 h-4 ${
+                        isSage ? "text-sage" : "text-antique-brass"
+                      }`}
+                    />
+                    <span
+                      className={`text-[10px] tracking-[0.18em] uppercase font-bold ${
+                        isSage ? "text-sage" : "text-antique-brass"
+                      }`}
+                    >
+                      {fam.siblingsTitle}
+                    </span>
                   </div>
-                ) : (
-                  <p className="text-xs text-on-surface-variant/60 italic py-2">
-                    Details space reserved
-                  </p>
-                )}
+
+                  {fam.siblings.length > 0 ? (
+                    <div className="space-y-2.5 py-1">
+                      {fam.siblings.map((member, idx) => (
+                        <div key={idx} className="flex items-baseline justify-between gap-2">
+                          <span className="text-xs text-forest-deep font-semibold">
+                            {member.name}
+                          </span>
+                          <span className="text-[10px] text-on-surface-variant/70 font-medium">
+                            ({member.relation})
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-on-surface-variant/60 italic py-2">
+                      Details space reserved
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }

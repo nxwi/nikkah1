@@ -5,7 +5,7 @@ import Image from "next/image";
 import { LuCalendar, LuClock, LuDownload } from "react-icons/lu";
 import { SiGooglecalendar } from "react-icons/si";
 
-const WEDDING_TARGET_DATE = new Date("2026-10-20T05:30:00Z");
+const WEDDING_TARGET_DATE = new Date("2027-01-25T11:00:00Z");
 
 function getTimeRemaining(targetDate: Date) {
   const now = new Date();
@@ -19,16 +19,19 @@ function getTimeRemaining(targetDate: Date) {
 }
 
 export default function NikkahSection() {
-  const [mounted, setMounted] = useState(false);
   const [time, setTime] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
 
   useEffect(() => {
-    setMounted(true);
-    setTime(getTimeRemaining(WEDDING_TARGET_DATE));
+    const initialTimer = setTimeout(() => {
+      setTime(getTimeRemaining(WEDDING_TARGET_DATE));
+    }, 0);
     const interval = setInterval(() => {
       setTime(getTimeRemaining(WEDDING_TARGET_DATE));
     }, 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(interval);
+    };
   }, []);
 
   const pad = (n: number) => n.toString().padStart(2, "0");
@@ -36,17 +39,15 @@ export default function NikkahSection() {
   const googleCalendarUrl =
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" +
-    encodeURIComponent(
-      "Wedding of Manna & Abdul Hadi | Hanna & Faseeh Abdullah"
-    ) +
-    "&dates=20261020T053000Z/20261020T153000Z" +
+    encodeURIComponent("Wedding of Ashiqa N & Nihal Ahammed AT") +
+    "&dates=20270125T110000Z/20270125T153000Z" +
     "&details=" +
     encodeURIComponent(
-      "Nikah ceremony at 11:00 AM followed by Wedding Reception at Parappan Square Convention Center, Venniyur."
+      "Nikkah ceremony at 4:30 PM followed by Reception at 6:00 PM at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode."
     ) +
     "&location=" +
     encodeURIComponent(
-      "Parappan Square Convention Center, Venniyur, Kerala"
+      "K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala"
     );
 
   const downloadIcs = (e: React.MouseEvent) => {
@@ -54,15 +55,15 @@ export default function NikkahSection() {
     const icsData = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//A Tale of Two Unions//EN",
+      "PRODID:-//Ashiqa and Nihal Wedding//EN",
       "BEGIN:VEVENT",
-      "UID:wedding-20261020",
-      "DTSTAMP:20260101T000000Z",
-      "DTSTART:20261020T053000Z",
-      "DTEND:20261020T153000Z",
-      "SUMMARY:Wedding of Manna & Abdul Hadi | Hanna & Faseeh Abdullah",
-      "DESCRIPTION:Nikah ceremony at 11:00 AM followed by Wedding Reception at Parappan Square Convention Center, Venniyur.",
-      "LOCATION:Parappan Square Convention Center, Venniyur, Kerala",
+      "UID:wedding-20270125",
+      "DTSTAMP:20261224T000000Z",
+      "DTSTART:20270125T110000Z",
+      "DTEND:20270125T153000Z",
+      "SUMMARY:Wedding of Ashiqa N & Nihal Ahammed AT",
+      "DESCRIPTION:Nikkah ceremony at 4:30 PM followed by Reception at 6:00 PM at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode.",
+      "LOCATION:K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -72,7 +73,7 @@ export default function NikkahSection() {
     });
     const link = document.createElement("a");
     link.href = window.URL.createObjectURL(blob);
-    link.setAttribute("download", "Wedding_Hanna_Manna_Oct2026.ics");
+    link.setAttribute("download", "Wedding_Ashiqa_Nihal_Jan2027.ics");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -161,14 +162,14 @@ export default function NikkahSection() {
           <div className="flex items-center gap-2 text-forest-deep">
             <LuCalendar className="w-4 h-4 text-sage" />
             <span className="font-[var(--font-serif-display)] font-bold text-base md:text-lg">
-              20 OCTOBER 2026
+              MONDAY, 25 JANUARY 2027
             </span>
           </div>
           <span className="hidden sm:inline text-sage-muted">✦</span>
           <div className="flex items-center gap-2 text-forest-deep">
             <LuClock className="w-4 h-4 text-sage" />
             <span className="font-[var(--font-serif-display)] font-bold text-base md:text-lg">
-              11:00 AM IST
+              4:30 PM IST
             </span>
           </div>
         </div>

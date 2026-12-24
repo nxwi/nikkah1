@@ -33,9 +33,9 @@ export default function StorySection() {
           &ldquo;And We created you in pairs.&rdquo;
         </p>
         <p className="text-xs md:text-sm font-light text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-          In eternal wisdom, the universe mirrors itself in bilateral harmony.
-          Two twin sisters, nurtured within the regal traditions of Calicut, now
-          cross the threshold of marriage in bilateral concordance.
+          In eternal wisdom, two souls are brought together in harmony, love, and mercy.
+          Nurtured within the cherished traditions of Calicut, Ashiqa and Nihal now
+          cross the threshold of marriage in sacred union.
         </p>
       </div>
     </section>

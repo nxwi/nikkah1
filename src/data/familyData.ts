@@ -27,85 +27,37 @@ export interface FamilyData {
 
 export const familyData: FamilyData[] = [
   {
-    id: "brides",
-    badge: "Family of the Brides",
-    title: "Parents of Hanna & Manna",
+    id: "bride",
+    badge: "Family of the Bride",
+    title: "Parents of Ashiqa N",
     accent: "sage",
     parents: {
       father: {
-        name: "Mr. Moideen Kutty PK",
+        name: "Muhammed Kutty N",
       },
       mother: {
-        name: "Mrs. Najeema N",
+        name: "Rukhiya Beevi T",
       },
     },
-    address: "Puttarkadavan (H), Medulad, Valiyora, Malappuram Dt",
-    phone: "+91 94464 60015",
-    siblingsTitle: "Siblings of Hanna & Manna",
-    siblings: [
-      {
-        name: "Dilfa & Nabeel",
-        relation: "Sister & Brother-in-law",
-      },
-      {
-        name: "Ramza",
-        relation: "Sister",
-      },
-    ],
+    address: "Naduvilakandy House, Kuttikattoor, Calicut",
+    siblingsTitle: "",
+    siblings: [],
   },
   {
-    id: "groom-hadi",
-    badge: "Family of Abdul Hadi",
-    title: "Parents of Abdul Hadi",
+    id: "groom",
+    badge: "Family of the Groom",
+    title: "Parents of Nihal Ahammed AT",
     accent: "brass",
     parents: {
       father: {
-        name: "Mr. Mohammed Basheer",
+        name: "Muhammed Nizar AT",
       },
       mother: {
-        name: "Mrs. Sakeena",
+        name: "Nisara AA",
       },
     },
-    address: "Mathiliankayi (H), Vazhakkad",
-    siblingsTitle: "Siblings of Hadi",
-    siblings: [
-      {
-        name: "Basil & Minna",
-        relation: "Brother & Sister-in-law",
-      },
-      {
-        name: "Saneen",
-        relation: "Younger Brother",
-      },
-    ],
-  },
-  {
-    id: "groom-faseeh",
-    badge: "Family of Faseeh Abdullah",
-    title: "Parents of Faseeh Abdullah",
-    accent: "brass",
-    parents: {
-      father: {
-        name: "Mr. Abdul Azeez",
-        note: "(Late)",
-      },
-      mother: {
-        name: "Mrs. Naseeba Thappi",
-        designation:
-          "Former President, Valavannur Grama Panchayath & Chairperson of Health & Education, Malappuram Dist Panchayath",
-      },
-    },
-    address: "Kadungathukundu, Valavannur",
-    siblingsTitle: "Siblings of Faseeh",
-    siblings: [
-      {
-        name: "Naseef , Asif & Afzal",
-        relation: "Brothers",
-      },
-      {
-        name: "Jibsiya",
-        relation: "Sister",
-      },
-    ],
+    address: "Noonchiyil House, Kodal Padam, Panteerankave",
+    siblingsTitle: "",
+    siblings: [],
   },
 ];

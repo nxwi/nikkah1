@@ -18,9 +18,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "A Tale of Two Unions — Hanna & Faseeh | Manna & Abdul Hadi",
+  title: "Ashiqa & Nihal — Wedding Invitation",
   description:
-    "With the blessings of Allah, celebrating the wedding of Manna & Abdul Hadi and Hanna & Faseeh Abdullah on 20 October 2026 at Parappan Square Convention Center, Venniyur.",
+    "With the blessings of Allah, celebrating the wedding of Ashiqa N and Nihal Ahammed AT on Monday, 25 January 2027 at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode.",
 };
 
 export default function RootLayout({

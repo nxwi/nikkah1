@@ -185,7 +185,7 @@ export default function GuestBookSection() {
           Send Your Duas
         </h2>
         <p className="text-xs md:text-sm font-light text-on-surface-variant max-w-xl mx-auto">
-          Share a heartfelt prayer or blessing for both couples. Every dua is a light in their journey together.
+          Share a heartfelt prayer or blessing for the couple. Every dua is a light in their journey together.
         </p>
       </div>
 
@@ -227,7 +227,7 @@ export default function GuestBookSection() {
               maxLength={280}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="May Allah bestow His unceasing blessings upon both couples..."
+              placeholder="May Allah bestow His unceasing blessings upon Ashiqa & Nihal..."
               className="w-full bg-heritage-warm/60 border border-sage-muted/40 focus:border-sage focus:ring-0 rounded px-3 py-2.5 text-xs text-forest-deep font-medium outline-none transition-colors resize-none"
             />
           </div>

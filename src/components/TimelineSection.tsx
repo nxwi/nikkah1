@@ -8,32 +8,30 @@ export default function TimelineSection() {
   const googleCalendarUrl =
     "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" +
-    encodeURIComponent(
-      "Wedding of Manna & Abdul Hadi | Hanna & Faseeh Abdullah"
-    ) +
-    "&dates=20261020T053000Z/20261020T153000Z" +
+    encodeURIComponent("Wedding of Ashiqa N & Nihal Ahammed AT") +
+    "&dates=20270125T110000Z/20270125T153000Z" +
     "&details=" +
     encodeURIComponent(
-      "Nikah ceremony at 11:00 AM followed by Wedding Reception at Parappan Square Convention Center, Venniyur."
+      "Nikkah ceremony at 4:30 PM followed by Reception at 6:00 PM at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode."
     ) +
     "&location=" +
     encodeURIComponent(
-      "Parappan Square Convention Center, Venniyur, Kerala"
+      "K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala"
     );
 
   const downloadIcs = () => {
     const icsData = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//A Tale of Two Unions//EN",
+      "PRODID:-//Ashiqa and Nihal Wedding//EN",
       "BEGIN:VEVENT",
-      "UID:wedding-timeline-20261020",
-      "DTSTAMP:20260101T000000Z",
-      "DTSTART:20261020T053000Z",
-      "DTEND:20261020T153000Z",
-      "SUMMARY:Wedding of Manna & Abdul Hadi | Hanna & Faseeh Abdullah",
-      "DESCRIPTION:Nikah ceremony at 11:00 AM followed by Wedding Reception at Parappan Square Convention Center, Venniyur.",
-      "LOCATION:Parappan Square Convention Center, Venniyur, Kerala",
+      "UID:wedding-timeline-20270125",
+      "DTSTAMP:20261224T000000Z",
+      "DTSTART:20270125T110000Z",
+      "DTEND:20270125T153000Z",
+      "SUMMARY:Wedding of Ashiqa N & Nihal Ahammed AT",
+      "DESCRIPTION:Nikkah ceremony at 4:30 PM followed by Reception at 6:00 PM at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode.",
+      "LOCATION:K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -43,7 +41,7 @@ export default function TimelineSection() {
     });
     const link = document.createElement("a");
     link.href = window.URL.createObjectURL(blob);
-    link.setAttribute("download", "Wedding_Hanna_Manna_Oct2026.ics");
+    link.setAttribute("download", "Wedding_Ashiqa_Nihal_Jan2027.ics");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -73,7 +71,7 @@ export default function TimelineSection() {
           The Blessed Day
         </h2>
         <p className="text-xs md:text-sm font-light text-on-surface-variant max-w-xl mx-auto">
-          Join us as we celebrate the sacred union of two couples in one joyous occasion.
+          Join us on Monday, 25 January 2027 as we celebrate the sacred union of Ashiqa N &amp; Nihal Ahammed AT.
         </p>
       </div>
 
@@ -85,10 +83,10 @@ export default function TimelineSection() {
           <div className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-xl bg-forest-tint text-white">
             <LuClock className="w-4 h-4 mb-1 opacity-70" />
             <span className="font-[var(--font-serif-display)] text-xl font-bold leading-none">
-              11:00
+              4:30
             </span>
             <span className="text-[10px] tracking-widest uppercase font-semibold mt-0.5 opacity-80">
-              AM
+              PM
             </span>
           </div>
 
@@ -97,18 +95,18 @@ export default function TimelineSection() {
             <div className="flex items-center gap-2 mb-2">
               <span className="w-2 h-2 rounded-full bg-sage animate-ping" />
               <span className="text-[10px] tracking-[0.2em] text-sage uppercase font-bold">
-                THE SACRED NIKAH
+                THE SACRED NIKKAH
               </span>
             </div>
             <h3 className="font-[var(--font-serif-display)] text-xl md:text-2xl text-forest-deep mb-2">
-              Nikah Ceremony
+              Nikkah Ceremony
             </h3>
             <p className="text-xs md:text-sm text-on-surface-variant font-light leading-relaxed mb-4">
-              The sacred Nikah ceremony for both couples — Hanna &amp; Faseeh Abdullah and Manna &amp; Abdul Hadi — solemnized with blessings, khutbah, and prayers.
+              The sacred Nikkah ceremony of Ashiqa N &amp; Nihal Ahammed AT, solemnized with blessings, khutbah, and prayers.
             </p>
             <div className="flex items-center gap-2 text-[10px] tracking-widest text-sage uppercase font-semibold">
-              <LuMapPin className="w-3.5 h-3.5" />
-              <span>Parappan Square Convention Center, Venniyur</span>
+              <LuMapPin className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>K-HILLS, Ramanatukara - Farook College Rd, Kozhikode</span>
             </div>
           </div>
         </div>
@@ -124,7 +122,7 @@ export default function TimelineSection() {
           <div className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-xl bg-antique-brass text-white">
             <LuClock className="w-4 h-4 mb-1 opacity-70" />
             <span className="font-[var(--font-serif-display)] text-xl font-bold leading-none">
-              12:00
+              6:00
             </span>
             <span className="text-[10px] tracking-widest uppercase font-semibold mt-0.5 opacity-80">
               PM
@@ -143,11 +141,11 @@ export default function TimelineSection() {
               Wedding Reception &amp; Feast
             </h3>
             <p className="text-xs md:text-sm text-on-surface-variant font-light leading-relaxed mb-4">
-              Following the Nikah, join us for a grand wedding reception and celebratory feast. Share in the joy, blessings, and warm hospitality as we honor the newlywed couples.
+              Following the Nikkah, join us for the wedding reception and celebratory feast. Share in the joy, blessings, and warm hospitality as we honor the newlywed couple.
             </p>
             <div className="flex items-center gap-2 text-[10px] tracking-widest text-antique-brass uppercase font-semibold">
-              <LuMapPin className="w-3.5 h-3.5" />
-              <span>Parappan Square Convention Center, Venniyur</span>
+              <LuMapPin className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>K-HILLS, Ramanatukara - Farook College Rd, Kozhikode</span>
             </div>
           </div>
         </div>
@@ -156,7 +154,7 @@ export default function TimelineSection() {
       {/* Venue Highlight & Calendar Actions */}
       <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
         <a
-          href="https://maps.google.com/?q=Parappan+Square+Convention+Center+Venniyur"
+          href="https://maps.google.com/?q=K-HILLS+Ramanatukara+Farook+College+Rd+Kozhikode"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest-tint hover:bg-forest-deep text-white text-[11px] tracking-[0.18em] uppercase font-semibold transition-all shadow-md active:scale-95"

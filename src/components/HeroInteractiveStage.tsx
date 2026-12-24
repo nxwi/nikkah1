@@ -185,7 +185,7 @@ export default function HeroInteractiveStage() {
           <div className="mt-8 text-center transition-all duration-700 flex justify-center items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-sage animate-ping" />
             <p className="text-[10px] tracking-[0.15em] text-on-surface-variant/60 uppercase font-medium">
-              A Tale of Two Unions
+              Ashiqa &amp; Nihal
             </p>
           </div>
         </div>
@@ -218,65 +218,40 @@ export default function HeroInteractiveStage() {
             </h1>
           </div> */}
 
-          {/* Twin Couple Cards */}
+          {/* Couple Card */}
           <div
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-stretch mb-10"
+            className="max-w-xl mx-auto mb-10"
             id="awakened-couples"
           >
-
-
-            {/* Couple 2: Manna & Abdul Hadi */}
-            <div className="relative rounded-2xl bg-white/95 backdrop-blur-xl border border-sage-muted/40 p-7 md:p-9 heritage-shadow flex flex-col items-center text-center group hover:border-sage transition-all duration-500 opacity-0 animate-slide-in-right stagger-4">
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-warm-gold/8 rounded-full blur-2xl pointer-events-none" />
-
-              {/* Initials Medallion */}
-              <div className="w-20 h-20 mx-auto mb-5 rounded-full border border-sage-muted/50 bg-heritage-ivory flex flex-col items-center justify-center shadow-inner">
-                <span className="font-[var(--font-serif-display)] text-xl font-bold brass-foil-text">
-                  H &amp; M
-                </span>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-[var(--font-serif-display)] text-forest-deep mb-4">
-                Abdul Hadi
-              </h2>
-
-              <p className="text-sm text-on-surface-variant font-light mb-1">&amp;</p>
-
-              <h2 className="text-2xl md:text-3xl font-[var(--font-serif-display)] text-forest-deep mb-1">
-                Manna
-              </h2>
-              <p className="text-xs md:text-sm font-light text-on-surface-variant italic leading-relaxed max-w-xs mt-2">
-                &ldquo;May their union be blessed with peace, deep affection, and everlasting contentment.&rdquo;
-              </p>
-            </div>
-            {/* Heart Connector (visible on md+) */}
-            <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none">
-              <div className="w-12 h-12 rounded-full bg-white border border-sage-muted/40 flex items-center justify-center shadow-md">
-                <svg viewBox="0 0 24 24" className="w-5 h-5 text-sage" fill="currentColor">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
-              </div>
-            </div>
-            {/* Couple 1: Hanna & Faseeh Abdullah */}
-            <div className="relative rounded-2xl bg-white/95 backdrop-blur-xl border border-sage-muted/40 p-7 md:p-9 heritage-shadow flex flex-col items-center text-center group hover:border-sage transition-all duration-500 opacity-0 animate-slide-in-left stagger-4">
+            <div className="relative rounded-2xl bg-white/95 backdrop-blur-xl border border-sage-muted/40 p-7 md:p-10 heritage-shadow flex flex-col items-center text-center group hover:border-sage transition-all duration-500 opacity-0 animate-scale-in stagger-4">
               <div className="absolute -top-10 -left-10 w-32 h-32 bg-sage/8 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-warm-gold/8 rounded-full blur-2xl pointer-events-none" />
 
               {/* Initials Medallion */}
               <div className="w-20 h-20 mx-auto mb-5 rounded-full border border-sage-muted/50 bg-heritage-ivory flex flex-col items-center justify-center shadow-inner">
                 <span className="font-[var(--font-serif-display)] text-xl font-bold brass-foil-text">
-                  F &amp; H
+                  A &amp; N
                 </span>
               </div>
-              <h2 className="text-2xl md:text-3xl font-[var(--font-serif-display)] text-forest-deep mb-4">
-                Faseeh Abdullah
-              </h2>
 
-              <p className="text-sm text-on-surface-variant font-light mb-1">&amp;</p>
-              <h2 className="text-2xl md:text-3xl font-[var(--font-serif-display)] text-forest-deep mb-1">
-                Hanna
+              <h2 className="text-2xl md:text-4xl font-[var(--font-serif-display)] text-forest-deep mb-1">
+                Ashiqa N
               </h2>
+              <p className="text-[11px] md:text-xs text-on-surface-variant font-light tracking-wide mb-3">
+                D/o Muhammed Kutty N &amp; Rukhiya Beevi T
+              </p>
 
-              <p className="text-xs md:text-sm font-light text-on-surface-variant italic leading-relaxed max-w-xs mt-2">
-                &ldquo;May their journey together be filled with unwavering faith, barakah, and boundless joy.&rdquo;
+              <p className="text-sm text-sage font-serif italic my-1">&amp;</p>
+
+              <h2 className="text-2xl md:text-4xl font-[var(--font-serif-display)] text-forest-deep mt-1 mb-1">
+                Nihal Ahammed AT
+              </h2>
+              <p className="text-[11px] md:text-xs text-on-surface-variant font-light tracking-wide mb-4">
+                S/o Muhammed Nizar AT &amp; Nisara AA
+              </p>
+
+              <p className="text-xs md:text-sm font-light text-on-surface-variant italic leading-relaxed max-w-sm mt-1">
+                &ldquo;May their union be blessed with unwavering faith, peace, deep affection, and everlasting barakah.&rdquo;
               </p>
             </div>
           </div>
@@ -284,16 +259,19 @@ export default function HeroInteractiveStage() {
           {/* Date Display */}
           <div className="text-center mb-6 opacity-0 animate-fade-in-up stagger-5">
             <div className="inline-flex items-center gap-4 md:gap-6">
-              <span className="font-[var(--font-serif-display)] text-lg md:text-2xl text-forest-deep font-medium tracking-wider uppercase">
-                Oct
+              <span className="font-[var(--font-serif-display)] text-base md:text-xl text-forest-deep font-medium tracking-wider uppercase">
+                January
               </span>
               <div className="flex flex-col items-center px-4 md:px-6 py-2 border-x border-warm-gold/40">
                 <span className="font-[var(--font-serif-display)] text-4xl md:text-6xl text-antique-brass font-bold leading-none">
-                  20
+                  25
+                </span>
+                <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-sage mt-1">
+                  Monday
                 </span>
               </div>
-              <span className="font-[var(--font-serif-display)] text-lg md:text-2xl text-forest-deep font-medium tracking-wider">
-                2026
+              <span className="font-[var(--font-serif-display)] text-base md:text-xl text-forest-deep font-medium tracking-wider">
+                2027
               </span>
             </div>
           </div>
@@ -301,10 +279,10 @@ export default function HeroInteractiveStage() {
           {/* Venue */}
           <div className="text-center mb-6 opacity-0 animate-fade-in-up stagger-6">
             <p className="font-[var(--font-serif-display)] text-sm md:text-base text-forest-deep font-semibold tracking-wider uppercase">
-              Parappan Square Convention Center,
+              K-HILLS
             </p>
-            <p className="font-[var(--font-serif-display)] text-sm md:text-base text-forest-deep font-semibold tracking-wider uppercase">
-              Venniyur
+            <p className="font-[var(--font-serif-display)] text-xs md:text-sm text-forest-deep/80 font-medium tracking-wider uppercase mt-0.5">
+              Ramanatukara - Farook College Rd, Kozhikode
             </p>
           </div>
 
