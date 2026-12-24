@@ -21,6 +21,18 @@ export const metadata: Metadata = {
   title: "Ashiqa & Nihal — Wedding Invitation",
   description:
     "With the blessings of Allah, celebrating the wedding of Ashiqa N and Nihal Ahammed AT on Monday, 25 January 2027 at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode.",
+  openGraph: {
+    title: "Ashiqa & Nihal — Wedding Invitation",
+    description:
+      "With the blessings of Allah, celebrating the wedding of Ashiqa N and Nihal Ahammed AT on Monday, 25 January 2027 at K-HILLS, Kozhikode.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ashiqa & Nihal — Wedding Invitation",
+    description:
+      "Celebrating the wedding of Ashiqa N and Nihal Ahammed AT on Monday, 25 January 2027 at K-HILLS, Kozhikode.",
+  },
 };
 
 export default function RootLayout({
