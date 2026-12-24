@@ -80,12 +80,12 @@ export default function TimelineSection() {
         {/* Event 1: Nikah Ceremony */}
         <div className="relative p-6 md:p-8 rounded-2xl bg-white/95 border border-sage-muted/40 heritage-shadow flex flex-col md:flex-row md:items-start gap-6 group hover:border-sage transition-all duration-500">
           {/* Time Badge */}
-          <div className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-xl bg-forest-tint text-white">
-            <LuClock className="w-4 h-4 mb-1 opacity-70" />
+          <div className="flex-shrink-0 flex flex-row md:flex-col items-center justify-center gap-2 md:gap-0 w-full md:w-24 h-14 md:h-24 rounded-xl bg-forest-tint text-white">
+            <LuClock className="w-4 h-4 md:mb-1 opacity-70" />
             <span className="font-[var(--font-serif-display)] text-xl font-bold leading-none">
               4:30
             </span>
-            <span className="text-[10px] tracking-widest uppercase font-semibold mt-0.5 opacity-80">
+            <span className="text-[10px] tracking-widest uppercase font-semibold md:mt-0.5 opacity-80">
               PM
             </span>
           </div>
@@ -119,12 +119,12 @@ export default function TimelineSection() {
         {/* Event 2: Wedding Reception */}
         <div className="relative p-6 md:p-8 rounded-2xl bg-white/95 border border-sage-muted/40 heritage-shadow flex flex-col md:flex-row md:items-start gap-6 group hover:border-sage transition-all duration-500">
           {/* Time Badge */}
-          <div className="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-xl bg-antique-brass text-white">
-            <LuClock className="w-4 h-4 mb-1 opacity-70" />
+          <div className="flex-shrink-0 flex flex-row md:flex-col items-center justify-center gap-2 md:gap-0 w-full md:w-24 h-14 md:h-24 rounded-xl bg-antique-brass text-white">
+            <LuClock className="w-4 h-4 md:mb-1 opacity-70" />
             <span className="font-[var(--font-serif-display)] text-xl font-bold leading-none">
               6:00
             </span>
-            <span className="text-[10px] tracking-widest uppercase font-semibold mt-0.5 opacity-80">
+            <span className="text-[10px] tracking-widest uppercase font-semibold md:mt-0.5 opacity-80">
               PM
             </span>
           </div>

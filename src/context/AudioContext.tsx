@@ -121,11 +121,28 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   }, [isPlaying, startAudio, stopAudio]);
 
   useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopAudio();
+      }
+    };
+
+    const handlePageHide = () => {
+      stopAudio();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pagehide", handlePageHide);
+    window.addEventListener("beforeunload", handlePageHide);
+
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pagehide", handlePageHide);
+      window.removeEventListener("beforeunload", handlePageHide);
       if (intervalRef.current) clearInterval(intervalRef.current);
       if (audioCtxRef.current) audioCtxRef.current.close().catch(() => {});
     };
-  }, []);
+  }, [stopAudio]);
 
   return (
     <AudioContextInstance.Provider
