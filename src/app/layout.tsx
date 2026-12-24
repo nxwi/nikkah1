@@ -17,7 +17,15 @@ const montserrat = Montserrat({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined) ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Ashiqa & Nihal — Wedding Invitation",
   description:
     "With the blessings of Allah, celebrating the wedding of Ashiqa N and Nihal Ahammed AT on Monday, 25 January 2027 at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode.",
