@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { LuCalendar, LuClock, LuDownload } from "react-icons/lu";
-import { SiGooglecalendar } from "react-icons/si";
+import { LuCalendar, LuClock } from "react-icons/lu";
 
 const WEDDING_TARGET_DATE = new Date("2027-01-25T11:00:00Z");
 
@@ -35,49 +34,6 @@ export default function NikkahSection() {
   }, []);
 
   const pad = (n: number) => n.toString().padStart(2, "0");
-
-  const googleCalendarUrl =
-    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-    "&text=" +
-    encodeURIComponent("Wedding of Ashiqa N & Nihal Ahammed AT") +
-    "&dates=20270125T110000Z/20270125T153000Z" +
-    "&details=" +
-    encodeURIComponent(
-      "Nikkah ceremony at 4:30 PM followed by Reception at 6:00 PM at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode."
-    ) +
-    "&location=" +
-    encodeURIComponent(
-      "K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala"
-    );
-
-  const downloadIcs = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const icsData = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Ashiqa and Nihal Wedding//EN",
-      "BEGIN:VEVENT",
-      "UID:wedding-20270125",
-      "DTSTAMP:20261224T000000Z",
-      "DTSTART:20270125T110000Z",
-      "DTEND:20270125T153000Z",
-      "SUMMARY:Wedding of Ashiqa N & Nihal Ahammed AT",
-      "DESCRIPTION:Nikkah ceremony at 4:30 PM followed by Reception at 6:00 PM at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode.",
-      "LOCATION:K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala",
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n");
-
-    const blob = new Blob([icsData], {
-      type: "text/calendar;charset=utf-8",
-    });
-    const link = document.createElement("a");
-    link.href = window.URL.createObjectURL(blob);
-    link.setAttribute("download", "Wedding_Ashiqa_Nihal_Jan2027.ics");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   return (
     <section className="py-16 px-6 max-w-6xl mx-auto" id="covenant-times">
@@ -175,7 +131,7 @@ export default function NikkahSection() {
         </div>
 
         {/* Live Countdown Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
           {[
             { value: pad(time.days), label: "DAYS" },
             { value: pad(time.hours), label: "HOURS" },
@@ -197,26 +153,6 @@ export default function NikkahSection() {
               </span>
             </div>
           ))}
-        </div>
-
-        {/* Calendar Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={googleCalendarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-sage-muted/50 bg-white hover:border-sage text-forest-deep text-[11px] tracking-widest uppercase font-semibold transition-all shadow-sm"
-          >
-            <SiGooglecalendar className="w-3.5 h-3.5 text-sage" />
-            GOOGLE CALENDAR
-          </a>
-          <button
-            onClick={downloadIcs}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-sage-muted/50 bg-white hover:border-sage text-forest-deep text-[11px] tracking-widest uppercase font-semibold transition-all shadow-sm"
-          >
-            <LuDownload className="w-3.5 h-3.5 text-sage" />
-            DOWNLOAD (.ICS)
-          </button>
         </div>
         </div>
       </div>

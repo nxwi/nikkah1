@@ -6,6 +6,7 @@ import TimelineSection from "@/components/TimelineSection";
 import FamilyBlessingsSection from "@/components/FamilyBlessingsSection";
 import GuestBookSection from "@/components/GuestBookSection";
 import FooterSection from "@/components/FooterSection";
+import BottomNav from "@/components/BottomNav";
 
 export default function Home() {
   return (
@@ -36,6 +37,9 @@ export default function Home() {
 
       {/* Shared Component: Footer */}
       <FooterSection />
+
+      {/* Mobile Bottom Navigation Bar */}
+      <BottomNav />
     </div>
   );
 }

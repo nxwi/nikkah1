@@ -1,118 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { LuMapPin } from "react-icons/lu";
+import { SiGooglecalendar } from "react-icons/si";
+
+const MAPS_URL =
+  "https://maps.google.com/?q=K-HILLS+Ramanatukara+Farook+College+Rd+Kozhikode";
+
+const GOOGLE_CALENDAR_URL =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  "&text=" +
+  encodeURIComponent("Wedding of Ashiqa N & Nihal Ahammed AT") +
+  "&dates=20270125T110000Z/20270125T153000Z" +
+  "&details=" +
+  encodeURIComponent(
+    "Nikkah ceremony at 4:30 PM followed by Reception at 6:00 PM at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode."
+  ) +
+  "&location=" +
+  encodeURIComponent(
+    "K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala"
+  );
 
 export default function BottomNav() {
-  const [activeSection, setActiveSection] = useState("prelude");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 200;
-      const unionEl = document.getElementById("two-couples");
-      const nikkahEl = document.getElementById("sacred-nikkah");
-      const feastEl = document.getElementById("ceremonial-timeline");
-      const rsvpEl = document.getElementById("rsvp-section");
-
-      if (rsvpEl && scrollPos >= rsvpEl.offsetTop) {
-        setActiveSection("rsvp");
-      } else if (feastEl && scrollPos >= feastEl.offsetTop) {
-        setActiveSection("feast");
-      } else if (nikkahEl && scrollPos >= nikkahEl.offsetTop) {
-        setActiveSection("nikkah");
-      } else if (unionEl && scrollPos >= unionEl.offsetTop) {
-        setActiveSection("union");
-      } else {
-        setActiveSection("prelude");
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-3 py-1.5 bg-surface/95 backdrop-blur-lg border-t border-outline-variant/30 shadow-2xl">
-      {/* Item 1: Prelude */}
-      <a
-        href="#"
-        className={`flex flex-col items-center justify-center p-2 transition-colors duration-200 active:scale-95 ${
-          activeSection === "prelude"
-            ? "text-primary font-bold border-t-2 border-primary -mt-[2px]"
-            : "text-on-surface-variant hover:text-primary"
-        }`}
-      >
-        <span className="material-symbols-outlined text-[20px]">
-          temple_hindu
-        </span>
-        <span className="font-label-sm text-[10px] mt-0.5">Prelude</span>
-      </a>
-
-      {/* Item 2: Union */}
-      <a
-        href="#two-couples"
-        className={`flex flex-col items-center justify-center p-2 transition-colors duration-200 active:scale-95 ${
-          activeSection === "union"
-            ? "text-primary font-bold border-t-2 border-primary -mt-[2px]"
-            : "text-on-surface-variant hover:text-primary"
-        }`}
-      >
-        <span className="material-symbols-outlined text-[20px]">
-          auto_stories
-        </span>
-        <span className="font-label-sm text-[10px] mt-0.5">Union</span>
-      </a>
-
-      {/* Item 3: Nikkah */}
-      <a
-        href="#sacred-nikkah"
-        className={`flex flex-col items-center justify-center p-2 transition-colors duration-200 active:scale-95 ${
-          activeSection === "nikkah"
-            ? "text-primary font-bold border-t-2 border-primary -mt-[2px]"
-            : "text-on-surface-variant hover:text-primary"
-        }`}
-      >
-        <span
-          className="material-symbols-outlined text-[20px]"
-          style={
-            activeSection === "nikkah"
-              ? { fontVariationSettings: "'FILL' 1" }
-              : {}
-          }
+    <nav
+      id="mobile-bottom-nav"
+      className="md:hidden fixed bottom-0 left-0 w-full z-50 backdrop-blur-md bg-heritage-ivory/95 border-t border-sage-muted/30 shadow-[0_-4px_20px_rgba(27,36,28,0.08)] px-4 py-2.5 transition-all duration-700 translate-y-full"
+    >
+      <div className="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+        <a
+          href={MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-forest-tint hover:bg-forest-deep text-white text-[10px] tracking-[0.14em] uppercase font-semibold transition-all shadow-sm active:scale-95"
         >
-          favorite
-        </span>
-        <span className="font-label-sm text-[10px] mt-0.5">Nikkah</span>
-      </a>
+          <LuMapPin className="w-3.5 h-3.5 text-warm-gold flex-shrink-0" />
+          <span>Get Directions</span>
+        </a>
 
-      {/* Item 4: Feast */}
-      <a
-        href="#ceremonial-timeline"
-        className={`flex flex-col items-center justify-center p-2 transition-colors duration-200 active:scale-95 ${
-          activeSection === "feast"
-            ? "text-primary font-bold border-t-2 border-primary -mt-[2px]"
-            : "text-on-surface-variant hover:text-primary"
-        }`}
-      >
-        <span className="material-symbols-outlined text-[20px]">
-          restaurant
-        </span>
-        <span className="font-label-sm text-[10px] mt-0.5">Feast</span>
-      </a>
-
-      {/* Item 5: RSVP */}
-      <a
-        href="#rsvp-section"
-        className={`flex flex-col items-center justify-center p-2 transition-colors duration-200 active:scale-95 ${
-          activeSection === "rsvp"
-            ? "text-primary font-bold border-t-2 border-primary -mt-[2px]"
-            : "text-on-surface-variant hover:text-primary"
-        }`}
-      >
-        <span className="material-symbols-outlined text-[20px]">
-          mail
-        </span>
-        <span className="font-label-sm text-[10px] mt-0.5">RSVP</span>
-      </a>
+        <a
+          href={GOOGLE_CALENDAR_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-sage-muted/60 bg-white hover:border-sage text-forest-deep text-[10px] tracking-[0.14em] uppercase font-semibold transition-all shadow-sm active:scale-95"
+        >
+          <SiGooglecalendar className="w-3.5 h-3.5 text-sage flex-shrink-0" />
+          <span>Add to Calendar</span>
+        </a>
+      </div>
     </nav>
   );
 }

@@ -1,8 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { LuSparkles, LuStar, LuCheck, LuLoader } from "react-icons/lu";
+import {
+  LuSparkles,
+  LuStar,
+  LuCheck,
+  LuLoader,
+  LuChevronLeft,
+  LuChevronRight,
+} from "react-icons/lu";
 
 interface DuaEntry {
   id: string;
@@ -25,6 +32,18 @@ export default function GuestBookSection() {
   const [totalPages, setTotalPages] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const scrollCarousel = (direction: "prev" | "next") => {
+    const container = carouselRef.current;
+    if (!container) return;
+    const step = container.clientWidth * 0.85;
+    container.scrollBy({
+      left: direction === "next" ? step : -step,
+      behavior: "smooth",
+    });
+  };
 
   // Fetch duas from database on mount (page 1)
   useEffect(() => {
@@ -273,30 +292,57 @@ export default function GuestBookSection() {
         </form>
       </div>
 
-      {/* Grid of Duas */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6" id="constellation-grid">
-        {duas.map((dua) => (
-          <div
-            key={dua.id}
-            className="p-6 rounded-2xl bg-white/90 border border-sage-muted/30 heritage-shadow flex flex-col justify-between transition-all duration-500 hover:border-sage"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <LuStar className="w-3.5 h-3.5 text-warm-gold" />
-                <span className="text-[9px] tracking-widest text-sage uppercase font-semibold">
-                  {dua.status}
-                </span>
-              </div>
-              <p className="text-xs italic text-forest-deep leading-relaxed mb-4">
-                &ldquo;{dua.message}&rdquo;
-              </p>
-            </div>
-            <div className="border-t border-sage-muted/20 pt-2 text-[10px] tracking-widest uppercase font-semibold text-sage">
-              {dua.author}
-            </div>
+      {/* Carousel of Duas */}
+      {duas.length > 0 && (
+        <div className="relative">
+          <div className="flex items-center justify-end gap-2 mb-4">
+            <button
+              type="button"
+              onClick={() => scrollCarousel("prev")}
+              aria-label="Previous blessings"
+              className="w-9 h-9 rounded-full border border-sage-muted/50 bg-white/90 hover:border-sage text-forest-deep flex items-center justify-center transition-all shadow-sm active:scale-95"
+            >
+              <LuChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollCarousel("next")}
+              aria-label="Next blessings"
+              className="w-9 h-9 rounded-full border border-sage-muted/50 bg-white/90 hover:border-sage text-forest-deep flex items-center justify-center transition-all shadow-sm active:scale-95"
+            >
+              <LuChevronRight className="w-4 h-4" />
+            </button>
           </div>
-        ))}
-      </div>
+
+          <div
+            ref={carouselRef}
+            id="constellation-grid"
+            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          >
+            {duas.map((dua) => (
+              <div
+                key={dua.id}
+                className="flex-shrink-0 w-[85%] sm:w-[60%] md:w-[calc((100%-2.5rem)/3)] snap-start p-6 rounded-2xl bg-white/90 border border-sage-muted/30 heritage-shadow flex flex-col justify-between transition-all duration-500 hover:border-sage"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <LuStar className="w-3.5 h-3.5 text-warm-gold" />
+                    <span className="text-[9px] tracking-widest text-sage uppercase font-semibold">
+                      {dua.status}
+                    </span>
+                  </div>
+                  <p className="text-xs italic text-forest-deep leading-relaxed mb-4">
+                    &ldquo;{dua.message}&rdquo;
+                  </p>
+                </div>
+                <div className="border-t border-sage-muted/20 pt-2 text-[10px] tracking-widest uppercase font-semibold text-sage">
+                  {dua.author}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Load More Button */}
       {currentPage < totalPages && (

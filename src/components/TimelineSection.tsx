@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { LuMapPin, LuClock, LuCalendar, LuDownload } from "react-icons/lu";
+import { LuMapPin, LuClock } from "react-icons/lu";
 import { SiGooglecalendar } from "react-icons/si";
 
 export default function TimelineSection() {
@@ -18,34 +18,6 @@ export default function TimelineSection() {
     encodeURIComponent(
       "K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala"
     );
-
-  const downloadIcs = () => {
-    const icsData = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Ashiqa and Nihal Wedding//EN",
-      "BEGIN:VEVENT",
-      "UID:wedding-timeline-20270125",
-      "DTSTAMP:20261224T000000Z",
-      "DTSTART:20270125T110000Z",
-      "DTEND:20270125T153000Z",
-      "SUMMARY:Wedding of Ashiqa N & Nihal Ahammed AT",
-      "DESCRIPTION:Nikkah ceremony at 4:30 PM followed by Reception at 6:00 PM at K-HILLS, Ramanatukara - Farook College Rd, Kozhikode.",
-      "LOCATION:K-HILLS, Ramanatukara - Farook College Rd, Kozhikode, Kerala",
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n");
-
-    const blob = new Blob([icsData], {
-      type: "text/calendar;charset=utf-8",
-    });
-    const link = document.createElement("a");
-    link.href = window.URL.createObjectURL(blob);
-    link.setAttribute("download", "Wedding_Ashiqa_Nihal_Jan2027.ics");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   return (
     <section className="relative isolate py-20 px-6 overflow-hidden" id="itinerary">
@@ -151,8 +123,8 @@ export default function TimelineSection() {
         </div>
       </div>
 
-      {/* Venue Highlight & Calendar Actions */}
-      <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+      {/* Venue Highlight & Calendar Actions (Desktop) */}
+      <div className="mt-12 hidden md:flex flex-wrap items-center justify-center gap-3">
         <a
           href="https://maps.google.com/?q=K-HILLS+Ramanatukara+Farook+College+Rd+Kozhikode"
           target="_blank"

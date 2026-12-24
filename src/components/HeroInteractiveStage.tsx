@@ -65,8 +65,9 @@ export default function HeroInteractiveStage() {
     if (stage !== "idle") return;
     setStage("revealing");
 
-    // Top navbar reveal
+    // Top navbar & mobile bottom nav reveal
     const topNavbar = document.getElementById("top-navbar");
+    const mobileBottomNav = document.getElementById("mobile-bottom-nav");
 
     startAudio();
 
@@ -78,6 +79,7 @@ export default function HeroInteractiveStage() {
     setTimeout(() => {
       setStage("revealed");
       topNavbar?.classList.remove("-translate-y-full");
+      mobileBottomNav?.classList.remove("translate-y-full");
     }, 700);
   }, [stage, startAudio]);
 
@@ -281,8 +283,8 @@ export default function HeroInteractiveStage() {
 
           {/* Date Display */}
           <div className="text-center mb-6 opacity-0 animate-fade-in-up stagger-5">
-            <div className="inline-grid grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-6">
-              <span className="font-[var(--font-serif-display)] text-base md:text-xl text-forest-deep font-medium tracking-wider uppercase text-right">
+            <div className="inline-flex items-center justify-center gap-3 md:gap-6">
+              <span className="w-24 md:w-32 text-center font-[var(--font-serif-display)] text-base md:text-xl text-forest-deep font-medium tracking-wider uppercase">
                 January
               </span>
               <div className="flex flex-col items-center px-4 md:px-6 py-2 border-x border-warm-gold/40">
@@ -293,7 +295,7 @@ export default function HeroInteractiveStage() {
                   Monday
                 </span>
               </div>
-              <span className="font-[var(--font-serif-display)] text-base md:text-xl text-forest-deep font-medium tracking-wider text-left">
+              <span className="w-24 md:w-32 text-center font-[var(--font-serif-display)] text-base md:text-xl text-forest-deep font-medium tracking-[0.22em]">
                 2027
               </span>
             </div>
