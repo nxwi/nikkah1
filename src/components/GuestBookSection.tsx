@@ -195,8 +195,8 @@ export default function GuestBookSection() {
   };
 
   return (
-    <section className="py-16 px-6 max-w-6xl mx-auto" id="constellation">
-      <div className="text-center space-y-3 mb-12">
+    <section className="py-12 md:py-14 px-4 sm:px-6 max-w-6xl mx-auto" id="constellation">
+      <div className="text-center space-y-3 mb-10">
         <span className="text-[10px] tracking-[0.3em] uppercase text-sage font-semibold">
           BLESSINGS &amp; PRAYERS
         </span>
@@ -209,7 +209,7 @@ export default function GuestBookSection() {
       </div>
 
       {/* Prayer Submission Form */}
-      <div className="max-w-2xl mx-auto relative isolate p-8 rounded-3xl border border-sage-muted/40 heritage-shadow mb-12 overflow-hidden">
+      <div className="max-w-2xl mx-auto relative isolate p-6 sm:p-8 rounded-3xl border border-sage-muted/40 heritage-shadow mb-10 overflow-hidden">
         {/* Background Botanical Stationery Frame */}
         <div className="absolute inset-0 pointer-events-none z-0 select-none">
           <Image

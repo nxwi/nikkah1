@@ -30,6 +30,12 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const bgAudioRef = useRef<HTMLAudioElement | null>(null);
+  const isPlayingRef = useRef(false);
+  const wasPlayingBeforeHideRef = useRef(false);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
 
   const initAudioCtx = useCallback(() => {
     if (!audioCtxRef.current && typeof window !== "undefined") {
@@ -114,6 +120,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
   const toggleAudio = useCallback(() => {
     if (isPlaying) {
+      wasPlayingBeforeHideRef.current = false;
       stopAudio();
     } else {
       startAudio();
@@ -123,11 +130,20 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.hidden) {
-        stopAudio();
+        if (isPlayingRef.current) {
+          wasPlayingBeforeHideRef.current = true;
+          stopAudio();
+        }
+      } else if (wasPlayingBeforeHideRef.current) {
+        wasPlayingBeforeHideRef.current = false;
+        startAudio();
       }
     };
 
     const handlePageHide = () => {
+      if (isPlayingRef.current) {
+        wasPlayingBeforeHideRef.current = true;
+      }
       stopAudio();
     };
 
@@ -142,7 +158,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       if (intervalRef.current) clearInterval(intervalRef.current);
       if (audioCtxRef.current) audioCtxRef.current.close().catch(() => {});
     };
-  }, [stopAudio]);
+  }, [startAudio, stopAudio]);
 
   return (
     <AudioContextInstance.Provider

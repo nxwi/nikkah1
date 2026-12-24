@@ -85,7 +85,7 @@ export default function HeroInteractiveStage() {
 
   return (
     <section
-      className="min-h-screen relative isolate flex flex-col items-center justify-center px-6 py-16 overflow-hidden transition-all duration-1000"
+      className="min-h-screen relative isolate flex flex-col items-center justify-center px-4 sm:px-6 py-12 md:py-16 overflow-hidden transition-all duration-1000"
       id="hero-interactive-stage"
     >
       {/* Background Architectural Artwork: Royal Twin Arches */}
@@ -219,7 +219,7 @@ export default function HeroInteractiveStage() {
       {/* ── STAGE 2: REVEALED WEDDING INVITATION ── */}
       {stage === "revealed" && (
         <div
-          className="w-full max-w-5xl mx-auto relative z-20 mt-20"
+          className="w-full max-w-5xl mx-auto relative z-20 mt-14 md:mt-20"
           id="morphed-content-portal"
         >
           {/* Bismillah Header */}
@@ -283,11 +283,11 @@ export default function HeroInteractiveStage() {
 
           {/* Date Display */}
           <div className="text-center mb-6 opacity-0 animate-fade-in-up stagger-5">
-            <div className="inline-flex items-center justify-center gap-3 md:gap-6">
-              <span className="w-24 md:w-32 text-center font-[var(--font-serif-display)] text-base md:text-xl text-forest-deep font-medium tracking-wider uppercase">
+            <div className="inline-flex items-center justify-center gap-2 sm:gap-3 md:gap-6">
+              <span className="w-20 sm:w-24 md:w-32 text-center font-[var(--font-serif-display)] text-sm sm:text-base md:text-xl text-forest-deep font-medium tracking-wider uppercase">
                 January
               </span>
-              <div className="flex flex-col items-center px-4 md:px-6 py-2 border-x border-warm-gold/40">
+              <div className="flex flex-col items-center px-3 sm:px-4 md:px-6 py-2 border-x border-warm-gold/40">
                 <span className="font-[var(--font-serif-display)] text-4xl md:text-6xl text-antique-brass font-bold leading-none">
                   25
                 </span>
@@ -295,7 +295,7 @@ export default function HeroInteractiveStage() {
                   Monday
                 </span>
               </div>
-              <span className="w-24 md:w-32 text-center font-[var(--font-serif-display)] text-base md:text-xl text-forest-deep font-medium tracking-[0.22em]">
+              <span className="w-20 sm:w-24 md:w-32 text-center font-[var(--font-serif-display)] text-sm sm:text-base md:text-xl text-forest-deep font-medium tracking-[0.22em]">
                 2027
               </span>
             </div>

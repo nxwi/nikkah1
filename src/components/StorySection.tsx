@@ -1,8 +1,6 @@
-import Image from "next/image";
-
 export default function StorySection() {
   return (
-    <section className="relative isolate py-24 px-6 overflow-hidden" id="duality">
+    <section className="relative isolate py-12 md:py-14 px-4 sm:px-6 overflow-hidden" id="duality">
       {/* Background Artwork: Sacred Garden Sanctuary */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
         {/* <Image

@@ -16,13 +16,13 @@ export default function TopAppBar() {
       className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-heritage-ivory/90 border-b border-sage-muted/20 transition-all duration-700 -translate-y-full shadow-sm"
       id="top-navbar"
     >
-      <div className="flex justify-between items-center w-full px-6 md:px-14 py-4 max-w-7xl mx-auto">
+      <div className="flex justify-between items-center w-full px-4 sm:px-6 md:px-14 py-3 md:py-4 max-w-7xl mx-auto">
         <a
-          className="flex items-center gap-3 active:scale-95 transition-transform"
+          className="flex items-center gap-2 sm:gap-3 active:scale-95 transition-transform min-w-0"
           href="#hero-interactive-stage"
         >
-          <span className="w-2 h-2 rotate-45 border border-sage bg-sage/20" />
-          <span className="font-[var(--font-serif-display)] font-semibold tracking-[0.15em] text-xs md:text-sm text-forest-deep uppercase">
+          <span className="w-2 h-2 rotate-45 border border-sage bg-sage/20 flex-shrink-0" />
+          <span className="font-[var(--font-serif-display)] font-semibold tracking-[0.12em] sm:tracking-[0.15em] text-[11px] sm:text-xs md:text-sm text-forest-deep uppercase truncate">
             Ashiqa &amp; Nihal
           </span>
         </a>

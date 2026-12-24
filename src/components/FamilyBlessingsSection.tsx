@@ -2,9 +2,11 @@ import { LuHeart, LuHouse, LuPhone, LuUsers } from "react-icons/lu";
 import { familyData, FamilyData } from "@/data/familyData";
 
 export default function FamilyBlessingsSection() {
+  const hasSiblings = familyData.some((fam) => fam.siblings.length > 0);
+
   return (
-    <section className="py-16 px-6 max-w-6xl mx-auto" id="lineage">
-      <div className="text-center space-y-3 mb-14">
+    <section className="py-12 md:py-14 px-4 sm:px-6 max-w-6xl mx-auto" id="lineage">
+      <div className="text-center space-y-3 mb-10">
         <span className="text-[10px] tracking-[0.3em] uppercase text-sage font-semibold">
           OUR FAMILIES
         </span>
@@ -17,7 +19,7 @@ export default function FamilyBlessingsSection() {
       </div>
 
       {/* Parents Cards — 2 Columns */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-8">
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto ${hasSiblings ? "mb-8" : ""}`}>
         {familyData.map((fam: FamilyData) => {
           const isSage = fam.accent === "sage";
           return (

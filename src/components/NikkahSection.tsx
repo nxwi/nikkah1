@@ -36,9 +36,9 @@ export default function NikkahSection() {
   const pad = (n: number) => n.toString().padStart(2, "0");
 
   return (
-    <section className="py-16 px-6 max-w-6xl mx-auto" id="covenant-times">
+    <section className="py-12 md:py-14 px-4 sm:px-6 max-w-6xl mx-auto" id="covenant-times">
       {/* Quranic Verse Showcase — Enhanced with Meaning */}
-      <div className="rounded-3xl relative isolate overflow-hidden border border-sage-muted/40 p-8 md:p-12 text-center heritage-shadow verse-glow mb-12">
+      <div className="rounded-3xl relative isolate overflow-hidden border border-sage-muted/40 p-6 sm:p-8 md:p-12 text-center heritage-shadow verse-glow mb-10">
         {/* Background Botanical Watercolor Frame */}
         <div className="absolute inset-0 pointer-events-none z-0 select-none">
           <Image

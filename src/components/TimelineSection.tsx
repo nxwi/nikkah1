@@ -20,7 +20,7 @@ export default function TimelineSection() {
     );
 
   return (
-    <section className="relative isolate py-20 px-6 overflow-hidden" id="itinerary">
+    <section className="relative isolate py-12 md:py-14 px-4 sm:px-6 overflow-hidden" id="itinerary">
       {/* Background Artwork: Celebration Floral Arches */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
         <Image
@@ -35,7 +35,7 @@ export default function TimelineSection() {
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="text-center space-y-3 mb-14">
+        <div className="text-center space-y-3 mb-10">
           <span className="text-[10px] tracking-[0.3em] uppercase text-sage font-semibold">
             ORDER OF CELEBRATION
           </span>
@@ -48,7 +48,7 @@ export default function TimelineSection() {
       </div>
 
       {/* Timeline — 2 Events */}
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="max-w-3xl mx-auto">
         {/* Event 1: Nikah Ceremony */}
         <div className="relative p-6 md:p-8 rounded-2xl bg-white/95 border border-sage-muted/40 heritage-shadow flex flex-col md:flex-row md:items-start gap-6 group hover:border-sage transition-all duration-500">
           {/* Time Badge */}
