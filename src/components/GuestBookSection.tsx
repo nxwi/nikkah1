@@ -365,14 +365,11 @@ export default function GuestBookSection() {
             {duas.map((dua) => (
               <div
                 key={dua.id}
-                className="flex-shrink-0 w-[85%] sm:w-[60%] md:w-[calc((100%-2.5rem)/3)] snap-start p-6 rounded-2xl bg-white/90 border border-sage-muted/30 heritage-shadow flex flex-col justify-between transition-all duration-500 hover:border-sage"
+                className="flex-shrink-0 w-[85%] sm:w-[60%] md:w-[calc((100%-2.5rem)/3)] snap-start p-6 rounded-2xl bg-white/90 border border-sage-muted/30 flex flex-col justify-between transition-all duration-500 hover:border-sage"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center mb-3">
                     <LuStar className="w-3.5 h-3.5 text-warm-gold" />
-                    <span className="text-[9px] tracking-widest text-sage uppercase font-semibold">
-                      {dua.status}
-                    </span>
                   </div>
                   <p className="text-xs italic text-forest-deep leading-relaxed mb-4">
                     &ldquo;{dua.message}&rdquo;
